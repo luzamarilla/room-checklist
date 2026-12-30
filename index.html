@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<title>整房 check list</title>
+<style>
+  :root{--bg:#f6f3ee;--card:#fff;--ink:#2f2b26;--sub:#8a8278;--line:#ece6dd;--accent:#4f6f52;--red:#c0392b}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+  .wrap{max-width:520px;margin:0 auto;padding:0 14px calc(32px + env(safe-area-inset-bottom))}
+  header{position:sticky;top:0;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) 2px 12px;z-index:2}
+  .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  h1{font-size:22px}
+  #count{color:var(--sub);font-size:15px;white-space:nowrap}
+  .bar{height:8px;background:var(--line);border-radius:99px;margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+  .part{color:var(--sub);font-size:14px;letter-spacing:.1em;margin:4px 4px 0}
+  section{background:var(--card);border-radius:14px;margin-top:12px;padding:4px 14px}
+  h2{font-size:18px;padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  h2 small{font-size:14px;font-weight:400;color:var(--sub);white-space:nowrap}
+  section.done h2 small{color:#fff;background:var(--accent);border-radius:99px;padding:0 10px}
+  .note{color:var(--sub);font-size:14px;margin:-8px 0 8px}
+  label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer;min-height:52px}
+  section.solo label{border-top:0}
+  input{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;border:2px solid #bdb5a9;border-radius:7px;background:#fff;display:grid;place-content:center}
+  input:checked{background:var(--accent);border-color:var(--accent)}
+  input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+  input:checked + span{color:var(--sub);text-decoration:line-through}
+  .red{color:var(--red);font-weight:600}
+  button{display:block;width:100%;margin-top:18px;padding:14px;border:1px solid #cfc7bb;border-radius:12px;background:#fff;color:var(--ink);font:inherit}
+  .field{display:block;padding:12px 0;border:0}
+  .field b{display:block;margin-bottom:6px}
+  .field input,.field textarea{display:block;width:100%;min-width:0;height:auto;padding:10px;border:1px solid #cfc7bb;border-radius:10px;background:#fff;color:var(--ink);font:inherit;appearance:auto;-webkit-appearance:auto}
+  #send{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  #send.confirm{background:var(--red);border-color:var(--red)}
+  button:disabled{opacity:.6}
+  #msg{text-align:center;margin-top:12px;min-height:1.6em}
+  button.confirm{background:var(--red);border-color:var(--red);color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top"><h1>整房 check list</h1><span id="count"></span></div>
+    <div class="bar"><i id="fill"></i></div>
+  </header>
+
+  <section>
+    <div class="field"><b>打掃日期</b><input type="date" id="date"></div>
+  </section>
+
+  <p class="part">PART 1</p>
+
+  <section class="solo">
+    <label><input type="checkbox" id="a1"><span>客戶退房後整潔評估回報（拍照或錄影）</span></label>
+  </section>
+
+  <section>
+    <h2>備品清洗及晾曬<small></small></h2>
+    <p class="note">使用快洗模式</p>
+    <label><input type="checkbox" id="b1"><span>清洗床單被單（快洗模式）</span></label>
+    <label><input type="checkbox" id="b2"><span>拖鞋酒精消毒</span></label>
+  </section>
+
+  <section>
+    <h2>室內清潔整理<small></small></h2>
+    <label><input type="checkbox" id="c1"><span>擦桌子（酒精＋抹布）</span></label>
+    <label><input type="checkbox" id="c2"><span>電視櫃（酒精＋抹布）</span></label>
+    <label><input type="checkbox" id="c3"><span>廚房檯面</span></label>
+    <label><input type="checkbox" id="c4"><span>吸地（地板＋和室）</span></label>
+    <label><input type="checkbox" id="c5"><span>擦和室＋拖地（＋茶樹清潔劑）</span></label>
+    <label><input type="checkbox" id="c6"><span>黏懶人椅毛髮、灰塵整理</span></label>
+    <label><input type="checkbox" id="c7"><span>確認廚房檯面、烘碗機是否有餐具<br>有的話：檯面上 → 烘／烘碗機內 → 歸位</span></label>
+    <label><input type="checkbox" id="c9"><span>把客人打勾的記號擦掉</span></label>
+  </section>
+
+  <section>
+    <h2>浴室清潔<small></small></h2>
+    <label><input type="checkbox" id="d1"><span>刷淋浴間地板</span></label>
+    <label><input type="checkbox" id="d2"><span class="red">檢查落水孔毛髮</span></label>
+    <label><input type="checkbox" id="d3"><span>刷馬桶</span></label>
+    <label><input type="checkbox" id="d4"><span>坐墊消毒</span></label>
+    <label><input type="checkbox" id="d5"><span>馬桶上方、檯面擦拭</span></label>
+    <label><input type="checkbox" id="d6"><span class="red">水龍頭、鏡子、淋浴龍頭污漬清理</span></label>
+    <label><input type="checkbox" id="d7"><span>關閉面盆落水頭</span></label>
+    <label><input type="checkbox" id="d8"><span>清潔吸水地墊並陰乾（先滾筒＋後濕抹布），之後掛在淋浴間欄杆上</span></label>
+  </section>
+
+  <section>
+    <h2>垃圾清潔<small></small></h2>
+    <label><input type="checkbox" id="e1"><span>清潔水槽＋冰箱之廚餘</span></label>
+    <label><input type="checkbox" id="e3"><span>浴室／廚房垃圾袋更換</span></label>
+    <label><input type="checkbox" id="e4"><span>澆花</span></label>
+  </section>
+
+  <section data-optional>
+    <h2>過年／特殊期間<small></small></h2>
+    <label><input type="checkbox" id="b3"><span>放毛巾、浴巾</span></label>
+    <label><input type="checkbox" id="f2"><span>準備小點心</span></label>
+  </section>
+
+  <section>
+    <div class="field"><b>備註（有狀況再寫）</b><textarea id="note" rows="3" maxlength="500" placeholder="例如：毛巾破了、衛生紙快沒了"></textarea></div>
+  </section>
+
+  <button id="send" type="button">完成送出</button>
+  <p id="msg" role="status"></p>
+  <button id="reset" type="button">清除重填</button>
+</div>
+<script>
+  // 試算表的接收網址（部署 Apps Script 後填入）
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzYv2VGhKb-866rzBELP58FseScHClpf6TYGQ-MUNNgW_WLLIwUmXl86g408Nc1kUZN/exec';
+  const KEY = 'room-checklist-v2';
+  const $ = id => document.getElementById(id);
+  const boxes = [...document.querySelectorAll('input[type=checkbox]')];
+  const main = boxes.filter(b => !b.closest('[data-optional]'));
+  const extra = boxes.filter(b => b.closest('[data-optional]'));
+  const text = b => b.nextElementSibling.innerText.replace(/\s*\n\s*/g, ' ');
+  const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' });
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+  // 還沒送出的內容先暫存在手機，關掉頁面也不會不見
+  let draft = {};
+  try { draft = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  let id = draft.id || newId();
+  let dateTouched = !!draft.date;
+  boxes.forEach(b => b.checked = !!(draft.checks || {})[b.id]);
+  $('date').value = draft.date || today();
+  $('note').value = draft.note || '';
+
+  function update() {
+    document.querySelectorAll('section').forEach(s => {
+      const list = [...s.querySelectorAll('input[type=checkbox]')];
+      if (!list.length) return;
+      const n = list.filter(b => b.checked).length;
+      const tag = s.querySelector('small');
+      if (tag) tag.textContent = n === list.length ? '完成' : n + ' / ' + list.length;
+      s.classList.toggle('done', n === list.length);
+    });
+    // 過年／特殊期間不算進總進度
+    const n = main.filter(b => b.checked).length;
+    $('count').textContent = n === main.length ? '全部完成' : '已完成 ' + n + ' / ' + main.length;
+    $('fill').style.width = n / main.length * 100 + '%';
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        id, date: dateTouched ? $('date').value : '', note: $('note').value,
+        checks: Object.fromEntries(boxes.map(b => [b.id, b.checked]))
+      }));
+    } catch (e) {}
+    update();
+    idle();
+  }
+
+  // 送出與清除都有「再按一次」的確認
+  let timer;
+  function idle() {
+    clearTimeout(timer);
+    $('send').classList.remove('confirm'); $('send').textContent = '完成送出';
+    $('reset').classList.remove('confirm'); $('reset').textContent = '清除重填';
+  }
+  function ask(btn, label) {
+    idle();
+    btn.classList.add('confirm');
+    btn.textContent = label;
+    timer = setTimeout(idle, 4000);
+  }
+  function clearAll() {
+    boxes.forEach(b => b.checked = false);
+    $('note').value = '';
+    $('date').value = today();
+    dateTouched = false;
+    id = newId();
+    save();
+    scrollTo(0, 0);
+  }
+
+  boxes.forEach(b => b.addEventListener('change', () => { $('msg').textContent = ''; save(); }));
+  $('note').addEventListener('input', save);
+  $('date').addEventListener('change', () => { dateTouched = true; save(); });
+  $('reset').addEventListener('click', () => {
+    if (!$('reset').classList.contains('confirm')) return ask($('reset'), '再按一次確認清除');
+    $('msg').textContent = '';
+    clearAll();
+  });
+
+  $('send').addEventListener('click', async () => {
+    const missed = main.filter(b => !b.checked);
+    if (!$('date').value) return void ($('msg').textContent = '請先選打掃日期');
+    if (missed.length && !$('send').classList.contains('confirm'))
+      return ask($('send'), '還有 ' + missed.length + ' 項沒勾，再按一次送出');
+    idle();
+    if (!ENDPOINT) return void ($('msg').textContent = '還沒連上試算表，暫時無法送出');
+    $('send').disabled = $('reset').disabled = true;
+    $('msg').textContent = '送出中…';
+    try {
+      const res = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify({
+        id, date: $('date').value, note: $('note').value,
+        done: main.length - missed.length, total: main.length,
+        missed: missed.map(text), extra: extra.filter(b => b.checked).map(text)
+      }) });
+      if (!(await res.json()).ok) throw new Error();
+      const sent = $('date').value;
+      clearAll();
+      $('msg').textContent = sent + ' 的紀錄已送出，謝謝！';
+      $('msg').scrollIntoView({ block: 'center' });
+    } catch (e) {
+      $('msg').textContent = '沒有送成功，內容還在，請檢查網路後再按一次';
+    }
+    $('send').disabled = $('reset').disabled = false;
+  });
+
+  // 隔天再打開時，沒手動改過的日期要跟著更新
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !dateTouched) $('date').value = today(); });
+  update();
+</script>
+</body>
+</html>
